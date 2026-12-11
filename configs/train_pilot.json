@@ -1,0 +1,14 @@
+{
+  "seed": 117,
+  "updates": 200,
+  "seconds": 900,
+  "width": 256,
+  "microbatch": 8,
+  "accumulate": 1,
+  "learning_rate": 0.0006,
+  "warmup": 20,
+  "check_every": 100,
+  "precision": "bf16",
+  "device": "cuda",
+  "backend": "sdpa"
+}

@@ -1,0 +1,14 @@
+{
+  "revision": "core-r2-explicit-fp32-CE",
+  "pilot": "e03-pilot-r2",
+  "pilot_updates": 200,
+  "pilot_seconds": 5.452347699989332,
+  "pilot_peak_allocated": 285319168,
+  "actual_model_config_sha256": "bbd8218bbe504d517612eae18e53acfd5322b575f09a595cecc322be45fe49fd",
+  "training_config_sha256": "b2973e5172abc6649840da45ae42ec6eba93ed13a5ce6b62c9d273f98be0386a",
+  "corpus_manifest_sha256": "84590da3bd8546617cfdcb6574833fedfdeeb01c06313991e70dee149001f015",
+  "tokenizer_sha256": "83142e593ef3d99486bb0921b92cf6af17c3dedfda22588ad70ce0d9efad4b72",
+  "planned_updates": 2000,
+  "planned_effective_tokens": 4095744,
+  "selection": "Validation NLL, earliest on tie; test only afterwards"
+}

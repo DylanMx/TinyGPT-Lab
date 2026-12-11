@@ -1,0 +1,12 @@
+{
+  "train": [
+    ["Lamplight", "The brass lantern passed from one watchkeeper to the next. Every evening the wick burned lower than the blue line painted on the harbor wall. A keeper counted the bells, closed the shutters and marked the watch in a small book. After dawn the lantern hung from a hook by the door."],
+    ["The river workshop", "Mara walked across the river with a bundle of willow. She sorted the twigs by length and softened the longest stems in water. Small bundles became handles while the strongest pieces made a sturdy rim. By dusk three baskets stood beside the bench."]
+  ],
+  "validation": [
+    ["Quartz ridge", "A narrow seam of pink quartz split the gray boulder. Several visitors placed their notebooks on the dry sand and sketched the line. Wind lifted dust from the trail below the ridge. The notebooks recorded the angle of sunlight at midday."]
+  ],
+  "test": [
+    ["Night weather", "During the night the old weather gauge filled with rain. A farm worker read the scale at sunrise and emptied the gauge. The air smelled of wet stone and grain. Later the reading was written beside yesterday's temperature in an ordinary pencil ledger."]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "protocol": "tinygpt-public-probe",
+  "seed": 73207,
+  "device": "cuda",
+  "precision": "fp32",
+  "language": "en",
+  "per_family": 2,
+  "width": 224,
+  "gen_max": 64,
+  "updates": 2,
+  "microbatch": 2,
+  "accumulate": 1,
+  "warmup": 0,
+  "check_every": 1,
+  "seconds": 60,
+  "rank": 8,
+  "alpha": 16,
+  "learning_rates": {"full": 0.0003, "lora": 0.001},
+  "task_score": {"numeric_abs_tol": 1e-9, "decode": "greedy", "allow_fences": false}
+}

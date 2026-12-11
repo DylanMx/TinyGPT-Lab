@@ -1,0 +1,21 @@
+{
+  "selection": "Original English prefixes frozen before generation; retain all outputs",
+  "prompts": [
+    "The city was founded in",
+    "The history of mathematics",
+    "In the final game"
+  ],
+  "new_tokens": 36,
+  "modes": [
+    {
+      "mode": "greedy"
+    },
+    {
+      "mode": "sample",
+      "temperature": 0.85,
+      "top_k": 30,
+      "top_p": 0.9,
+      "seed": 71
+    }
+  ]
+}

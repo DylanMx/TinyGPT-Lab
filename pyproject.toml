@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinygpt-lab"
+version = "1.2.0"
+description = "Decoder-only language model training, inference and reproducible evaluation"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+dependencies = [
+  "torch==2.9.0",
+  "numpy==2.3.2",
+  "tokenizers==0.22.1",
+  "safetensors==0.6.2",
+]
+
+[project.optional-dependencies]
+data = ["pyarrow==21.0.0"]
+test = ["pytest==8.3.4"]
+plot = ["matplotlib==3.10.6"]
+hf = ["transformers==4.57.1", "peft==0.17.1", "accelerate==1.10.1"]
+serving = ["fastapi==0.121.3", "uvicorn==0.38.0", "httpx==0.28.1"]
+
+[project.scripts]
+tinygpt = "tinygpt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tinygpt = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"

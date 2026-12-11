@@ -1,0 +1,88 @@
+{
+  "record_type": "preserved_historical_results",
+  "source_date": "2026-12-08",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch": "2.9.0+cu128",
+  "training_precision": "bf16 autocast; FP32 CE",
+  "evaluation_precision": "float32",
+  "model_sha256": "6cd7d0f35d5f3d1602ce420b6a8b20a7b45518758f7125841397cc951a19e74c",
+  "configuration": "configs/main.json",
+  "data": {
+    "dataset": "Salesforce/wikitext",
+    "subset": "wikitext-2-raw-v1",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "vocabulary": {
+      "target_vocab_size": 4096,
+      "actual_vocab_size": 4096,
+      "special_ids": {
+        "<pad>": 0,
+        "<bos>": 1,
+        "<eos>": 2,
+        "<unk>": 3
+      }
+    },
+    "local_prepared_manifest_sha256": "84590da3bd8546617cfdcb6574833fedfdeeb01c06313991e70dee149001f015",
+    "local_tokenizer_sha256": "83142e593ef3d99486bb0921b92cf6af17c3dedfda22588ad70ce0d9efad4b72"
+  },
+  "training": {
+    "run": "e03-main-r2",
+    "updates": 2000,
+    "seen_tokens": 4095744,
+    "parameters": 4198912,
+    "train_windows": 11743,
+    "validation_loss": 4.479165560642426
+  },
+  "heldout": {
+    "run": "e03-final-test-r2",
+    "nll_sum": 1621514.4560546875,
+    "effective_tokens": 360192,
+    "loss": 4.501805859249199,
+    "ppl": 90.17983643673793,
+    "windows": {
+      "windows": 1407,
+      "width": 256,
+      "effective_targets": 360192,
+      "dropped_targets": 7849,
+      "pre_window_targets": 368041
+    },
+    "checkpoint_update": 2000
+  },
+  "cache": {
+    "run": "e04-e06-cuda-fp32-r2",
+    "checkpoint_sha256": "6cd7d0f35d5f3d1602ce420b6a8b20a7b45518758f7125841397cc951a19e74c",
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "rows": 320,
+    "max_absolute": 3.337860107421875e-06,
+    "max_relative": 0.0572737686139748,
+    "failed": 0,
+    "greedy_matches": 300,
+    "greedy_tokens": 300
+  },
+  "timing": {
+    "run": "e04-e06-cuda-fp32-r2",
+    "timed": 140,
+    "warmups": 60,
+    "repetitions": 7,
+    "scope": "synchronized model-only wall time",
+    "aten_probe": "efficient attention",
+    "gpu_activity_trace": "unavailable"
+  },
+  "finetuning": {
+    "tinygpt_run": "e07-r3",
+    "qwen_run": "e08-qwen-r1",
+    "lora_trainable": 32768,
+    "lora_full_matched_updates": 180,
+    "lora_supervised_tokens": 90335,
+    "qwen_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "qwen_parameters": 494032768,
+    "qwen_trainable": 540672,
+    "qwen_updates": 120,
+    "qwen_supervised_tokens": 38943,
+    "qwen_selected_update": 30,
+    "qwen_bf16_merge": "frozen tolerance failed",
+    "qwen_served": "unmerged"
+  },
+  "raw_outputs_and_historical_gold": "NOT_AVAILABLE_PUBLIC",
+  "source_revision_scope": "retained experimental runs predate numeric scorer hardening"
+}

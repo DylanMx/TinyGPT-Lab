@@ -1,0 +1,178 @@
+{
+  "revision": "core-r1",
+  "correctness": {
+    "seed": 117,
+    "fp64": {
+      "atol": 1e-10,
+      "rtol": 1e-8
+    },
+    "fp32": {
+      "atol": 0.00001,
+      "rtol": 0.0001
+    },
+    "fp32_trained": {
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    "fp16_trained": {
+      "atol": 0.06,
+      "rtol": 0.02
+    },
+    "bf16_trained": {
+      "atol": 0.4,
+      "rtol": 0.04
+    },
+    "relative_error_denominator_floor": 0.00001
+  },
+  "E01": {
+    "shapes": [
+      [
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        2,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        2,
+        2,
+        2,
+        5,
+        8
+      ]
+    ],
+    "devices": [
+      "cpu",
+      "cuda_if_available"
+    ],
+    "dtype": [
+      "float64",
+      "float32"
+    ],
+    "reference": [
+      "scalar_reference",
+      "sdpa_math"
+    ]
+  },
+  "E02": {
+    "prefixes": [
+      1,
+      3,
+      7
+    ],
+    "seed": 117
+  },
+  "E03": {
+    "synthetic": {
+      "seed": 117,
+      "max_steps": 120,
+      "loss_below": 0.15,
+      "accuracy_above": 0.95
+    },
+    "pilot": {
+      "seed": 117,
+      "updates": 200,
+      "seconds": 900,
+      "dtype": "bf16",
+      "context": 256,
+      "microbatch": 8,
+      "accumulation": 1
+    },
+    "main": {
+      "seed": 2028,
+      "target_updates": 2000,
+      "max_seconds": 5400,
+      "validate_every": 200,
+      "lr": 0.0006,
+      "warmup": 100,
+      "policy": "independent fresh main seed; select minimum validation NLL (earliest on ties), then test once"
+    }
+  },
+  "E04": {
+    "prompts": [
+      1,
+      5,
+      32,
+      128
+    ],
+    "decode_steps": [
+      0,
+      1,
+      4
+    ],
+    "batches": [
+      1,
+      2
+    ],
+    "paths": [
+      "manual/none",
+      "manual/dynamic",
+      "manual/static",
+      "sdpa/none",
+      "sdpa/static"
+    ]
+  },
+  "E05_E06": {
+    "seed": 132,
+    "prompt_new_pairs": [
+      [
+        32,
+        16
+      ],
+      [
+        128,
+        32
+      ],
+      [
+        256,
+        32
+      ],
+      [
+        256,
+        64
+      ]
+    ],
+    "batch": 1,
+    "warmup": 3,
+    "repeats": 7,
+    "precision": "float32 with TF32 disabled",
+    "max_seconds": 1200,
+    "order": "within-set seeded shuffle",
+    "paths": [
+      "manual/none",
+      "manual/dynamic",
+      "manual/static",
+      "sdpa/none",
+      "sdpa/static"
+    ]
+  },
+  "E07": {
+    "seed": 2028,
+    "updates": 180,
+    "rate": {
+      "full": 0.0003,
+      "lora": 0.001
+    },
+    "rank": 8,
+    "alpha": 16,
+    "microbatch": 8,
+    "max_seconds": 1200,
+    "scoring": "strict JSON plus paired teacher-forced NLL"
+  },
+  "E08": {
+    "status": "separate revision after real weight and version check"
+  },
+  "resource": {
+    "minimum_free_disk_gib": 5,
+    "corpus_max_mib": 500,
+    "hf_weights_max_mib": 1536,
+    "parallel_gpu_experiments": 1
+  }
+}

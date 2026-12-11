@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TinyGPT Lab · 本地推理</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<main>
+  <header><div><p class="eyebrow">TinyGPT Lab</p><h1>本地推理</h1></div><p id="health" role="status">正在连接</p></header>
+  <section class="workspace">
+    <form id="request">
+      <label>模型<select id="model" required></select></label>
+      <label>提示词<textarea id="prompt" rows="5" maxlength="8192" required>The city was founded in</textarea></label>
+      <div class="row">
+        <label>新 token 上限<input id="max" type="number" min="0" max="128" value="32" required></label>
+        <label>缓存<select id="cache"></select></label>
+        <label>注意力<select id="attention"></select></label>
+      </div>
+      <div class="row">
+        <label>采样方式<select id="mode"></select></label>
+        <label>温度<input id="temperature" type="number" step=".01" min=".01" value="1"></label>
+        <label>Top-k<input id="topk" type="number" min="1" placeholder="全部"></label>
+        <label>Top-p<input id="topp" type="number" step=".01" min=".01" max="1" value="1"></label>
+      </div>
+      <div class="buttons">
+        <button id="generate" type="submit">生成</button>
+        <button id="stop" type="button" disabled>停止</button>
+      </div>
+    </form>
+    <article class="response" aria-live="polite">
+      <h2>输出</h2>
+      <pre id="answer"></pre>
+      <dl>
+        <div><dt>输入</dt><dd id="input-count">—</dd></div>
+        <div><dt>新增</dt><dd id="output-count">—</dd></div>
+        <div><dt>首 token</dt><dd id="ttft">—</dd></div>
+        <div><dt>每个后续 token</dt><dd id="tpot">—</dd></div>
+        <div><dt>状态</dt><dd id="finished">—</dd></div>
+      </dl>
+    </article>
+  </section>
+  <section class="history">
+    <h2>历史 CUDA 基准</h2>
+    <p>RTX 5060 Laptop · FP32 · 同权重五条路径，每组 7 次正式测量</p>
+    <img src="/benchmark.png" alt="延迟、吞吐、显存、TTFT 和 TPOT 的实际历史测量图">
+  </section>
+</main>
+</body>
+</html>

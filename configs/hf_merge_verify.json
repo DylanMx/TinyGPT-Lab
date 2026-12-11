@@ -1,0 +1,9 @@
+{
+  "precision": "float32",
+  "atol": 0.0005,
+  "rtol": 0.0001,
+  "seed": 8108,
+  "merges": "same adapter selected by validation at update 30; aligned validation prefix, last-position logits",
+  "bf16_tolerance_unchanged": true,
+  "verify_frozen_training_steps": 2
+}

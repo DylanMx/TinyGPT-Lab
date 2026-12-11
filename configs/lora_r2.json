@@ -1,0 +1,28 @@
+{
+  "protocol": "e07-r2",
+  "seed": 2028,
+  "device": "cuda",
+  "precision": "bf16",
+  "language": "en",
+  "per_family": 48,
+  "width": 224,
+  "gen_max": 64,
+  "updates": 180,
+  "microbatch": 8,
+  "accumulate": 1,
+  "warmup": 12,
+  "check_every": 30,
+  "seconds": 1200,
+  "rank": 8,
+  "alpha": 16,
+  "learning_rates": {
+    "full": 0.0003,
+    "lora": 0.001
+  },
+  "task_score": {
+    "numeric_abs_tol": 1e-9,
+    "decode": "greedy",
+    "allow_fences": false
+  },
+  "revision_reason": "r1 refused incomplete labels before training; train max 188 and validation max 185. Width 224 leaves a margin within the model context. Test outputs did not exist."
+}
